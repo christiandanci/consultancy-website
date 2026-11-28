@@ -40,6 +40,17 @@ document.addEventListener("DOMContentLoaded", function () {
         link.textContent = address;
     });
 
+    // Phone and WhatsApp links: numbers are joined here, like the email.
+    document.querySelectorAll(".js-wa").forEach(function (link) {
+        link.href = "https://wa.me/44" + link.dataset.a + link.dataset.b +
+            "?text=" + encodeURIComponent("Hi Ascend, I need some help with ");
+        link.target = "_blank";
+        link.rel = "noopener";
+    });
+    document.querySelectorAll(".js-tel").forEach(function (link) {
+        link.href = "tel:+44" + link.dataset.a + link.dataset.b;
+    });
+
     // Footer year
     document.querySelectorAll(".year").forEach(function (el) {
         el.textContent = new Date().getFullYear();
@@ -171,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             id: "book", label: "How do I book?",
             words: ["book", "appointment", "contact", "email", "get in touch", "reach you", "phone number", "call you", "whatsapp"],
-            answer: "<p>Just email us at <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>" +
+            answer: "<p>WhatsApp us on <a href=\"https://wa.me/44" + "7471" + "365924\" target=\"_blank\" rel=\"noopener\">07471 365924</a>, call <a href=\"tel:+44" + "7424" + "804241\">07424 804241</a> (Monday to Saturday, 9am to 6pm), or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>" +
                 "<p>Tell us what the problem is, which device it's on, roughly where you are, and a few times that suit you. We'll reply to agree a time and price.</p>" +
                 "<p><a href=\"contact.html\">Go to the contact page</a></p>",
             next: ["prices"]

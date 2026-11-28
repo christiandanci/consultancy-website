@@ -395,3 +395,19 @@ section { padding: 80px 0; }
 .awards img { width: 140px; height: 140px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
 @media (max-width: 520px) { .awards { gap: 20px; } .awards img { width: 110px; height: 110px; } }
 .work-card .btn { white-space: nowrap; flex: none; }
+
+/* WhatsApp and phone */
+.wa-float {
+    position: fixed; left: 20px; bottom: 20px; z-index: 999;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #128c7e; color: #fff; text-decoration: none; border-radius: 999px;
+    padding: 12px 18px; font-weight: 700; box-shadow: 0 10px 28px rgba(19,34,74,.3);
+}
+.wa-float svg { width: 24px; height: 24px; }
+.wa-float:hover, .wa-float:focus-visible { background: #0b6f63; color: #fff; outline: 3px solid var(--accent); outline-offset: 2px; }
+.icon-wa { color: #128c7e; }
+.footer-contact a { font-weight: 700; }
+@media (max-width: 520px) {
+    .wa-float { left: 12px; bottom: 76px; padding: 14px; }
+    .wa-float span { display: none; }
+}

@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // saved, or stored in cookies.
 // =========================================================
 (function () {
-    const EMAIL = "ascenddigitalhelp" + "@" + "gmail.com";
+    const EMAIL = "contact" + "@" + "ascenddigitalhelp.co.uk";
 
     // Each topic: a button label, words that trigger it, and the answer (HTML).
     const TOPICS = [

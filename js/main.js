@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "<li><strong>Week:</strong> &pound;1,700 (5 days, save &pound;175)</li>" +
                 "<li><strong>Month:</strong> &pound;6,500 (20 days, save &pound;1,000)</li>" +
                 "<li><strong>Year or long-term:</strong> custom quote, agreed in writing</li></ul>" +
-                "<p>Travel is included within 15 miles of Doncaster. Further away, anywhere in the UK, travel and any hotel stays are included in your quote. <a href=\"index.html#pricing\">See all prices</a></p>",
+                "<p>Every job gets a clear quote before we start. <a href=\"index.html#pricing\">See all prices</a></p>",
             next: ["discount", "book"]
         },
         {
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "<li><strong>New office setup:</strong> internet, Wi-Fi, devices, email and shared files</li>" +
                 "<li><strong>On-site technician</strong> work and <strong>equipment setup &amp; removal</strong></li>" +
                 "<li><strong>Cloud, network, security</strong> and <strong>websites</strong></li></ul>" +
-                "<p>Business support is &pound;50/hour remote or &pound;60/hour on site, with travel included locally. <a href=\"services.html#business\">See business services</a></p>",
+                "<p>Business support is &pound;50/hour remote or &pound;60/hour on site. <a href=\"services.html#business\">See business services</a></p>",
             next: ["packages", "itcompany", "book"]
         },
         {
@@ -173,8 +173,8 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             id: "travel", label: "Do you visit homes?",
             words: ["visit", "come to", "travel", "area", "doncaster", "near", "local", "miles", "where are you", "on site", "england", "uk", "scotland", "wales", "northern ireland", "glasgow", "edinburgh", "cardiff", "belfast", "london", "manchester", "leeds", "sheffield", "nationwide", "cover", "far"],
-            answer: "<p>Yes. We're based in <strong>Doncaster</strong> and visit homes and businesses locally, with travel included within 15 miles.</p>" +
-                "<p>For businesses, we work <strong>anywhere in the UK</strong>. Travel, and hotel stays for longer jobs, are built into your quote before you book.</p>" +
+            answer: "<p>Yes. We're based in <strong>Doncaster</strong> and visit homes and businesses locally.</p>" +
+                "<p>We also support businesses on site across Yorkshire and the North, and clients anywhere in the UK remotely. Get in touch to discuss your job.</p>" +
                 "<p>Lots of problems can also be fixed <strong>remotely</strong> by phone, video call or secure screen sharing, wherever you are in the UK.</p>",
             next: ["remote", "book"]
         },

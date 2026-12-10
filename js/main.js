@@ -1,5 +1,7 @@
 // Ascend — site scripts
 // No cookies, no tracking, no local storage: nothing here stores data about visitors.
+// The one exception is live chat (tawk.to), which only loads after a visitor
+// chooses "Talk to an agent" — see the live chat section below.
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -68,6 +70,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Each topic: a button label, words that trigger it, and the answer (HTML).
     const TOPICS = [
+        {
+            id: "person", label: "Talk to an agent",
+            words: ["person", "human", "real person", "someone", "agent", "live chat", "chat to", "talk to", "speak to", "talk to an agent"],
+            answer: "<p>Happy to put you through to the Ascend team on live chat. We'll get an agent to you ASAP.</p>" +
+                "<p><button type=\"button\" class=\"btn btn-primary js-livechat\">Start live chat</button></p>" +
+                "<p class=\"helper-small\">Live chat is run by tawk.to and uses a few cookies to keep your chat going. Nothing loads until you press the button. <a href=\"privacy.html#cookies\">Privacy policy</a></p>",
+            next: ["book"]
+        },
         {
             id: "prices", label: "Prices",
             words: ["price", "cost", "how much", "charge", "fee", "pay", "cheap", "expensive", "rate", "hour"],
@@ -182,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             id: "book", label: "How do I book?",
             words: ["book", "appointment", "contact", "email", "get in touch", "reach you", "phone number", "call you", "whatsapp"],
-            answer: "<p>WhatsApp us on <a href=\"https://wa.me/44" + "7471" + "365924\" target=\"_blank\" rel=\"noopener\">07471 365924</a>, call <a href=\"tel:+44" + "7424" + "804241\">07424 804241</a> (Monday to Saturday, 9am to 6pm), or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>" +
+            answer: "<p>Chat to us live (press <strong>Talk to an agent</strong> at the top of this helper), WhatsApp us on <a href=\"https://wa.me/44" + "7471" + "365924\" target=\"_blank\" rel=\"noopener\">07471 365924</a>, call <a href=\"tel:+44" + "7424" + "804241\">07424 804241</a> (Monday to Saturday, 9am to 6pm), or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>" +
                 "<p>Tell us what the problem is, which device it's on, roughly where you are, and a few times that suit you. We'll reply to agree a time and price.</p>" +
                 "<p><a href=\"contact.html\">Go to the contact page</a></p>",
             next: ["prices"]
@@ -191,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
             id: "privacy", label: "What about my data?",
             words: ["data", "privacy", "gdpr", "personal information", "cookies", "keep my", "store"],
             answer: "<p>We keep as little information as possible, only use it to help you, never sell it, and delete it when we no longer need it. We follow UK GDPR.</p>" +
-                "<p>This website uses no cookies, no trackers and no adverts, and this helper doesn't save anything you type.</p>" +
+                "<p>This website uses no trackers and no adverts, and this helper doesn't save anything you type. The only cookies are from live chat, and only if you choose to start a chat.</p>" +
                 "<p><a href=\"privacy.html\">Read our privacy policy</a></p>",
             next: ["book"]
         },
@@ -253,7 +263,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ];
 
-    const START = ["help", "prices", "business", "travel", "book", "scam"];
+    const START = ["person", "help", "prices", "business", "travel", "book", "scam"];
     const byId = {};
     TOPICS.forEach(function (t) { byId[t.id] = t; });
 
@@ -283,7 +293,8 @@ document.addEventListener("DOMContentLoaded", function () {
         panel.setAttribute("aria-label", "Ask Ascend helper");
         panel.innerHTML =
             '<div class="helper-head"><div><strong>Ask Ascend</strong><span>Quick answers and simple how-tos</span></div>' +
-            '<button type="button" class="helper-close" aria-label="Close helper">&times;</button></div>' +
+            '<div class="helper-head-actions"><button type="button" class="helper-person js-livechat">Talk to an agent</button>' +
+            '<button type="button" class="helper-close" aria-label="Close helper">&times;</button></div></div>' +
             '<div class="helper-log" aria-live="polite"></div>' +
             '<form class="helper-form"><label class="sr-only" for="helper-input">Type your question</label>' +
             '<input id="helper-input" type="text" autocomplete="off" maxlength="200" placeholder="Type a question, e.g. how much?">' +
@@ -368,6 +379,69 @@ document.addEventListener("DOMContentLoaded", function () {
         panel.querySelector(".helper-close").addEventListener("click", close);
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
 
+        // -----------------------------------------------------
+        // Live chat (tawk.to)
+        // Only loads when the visitor asks for it, so no chat cookies
+        // are set for people who just browse. If they've already started
+        // a chat, it reloads quietly on the next page so the chat carries on.
+        // -----------------------------------------------------
+        const TAWK_SRC = "https://embed.tawk.to/6b1a9576a176bc43c45cec09/1k9ftfm0e";
+        let tawkState = "idle"; // idle | loading | ready
+        let openWhenReady = false;
+
+        function showChat() {
+            launcher.hidden = true;
+            window.Tawk_API.showWidget();
+            window.Tawk_API.maximize();
+        }
+
+        function loadTawk() {
+            if (tawkState !== "idle") return;
+            tawkState = "loading";
+            window.Tawk_API = window.Tawk_API || {};
+            window.Tawk_LoadStart = new Date();
+            window.Tawk_API.onLoad = function () {
+                tawkState = "ready";
+                if (openWhenReady) { showChat(); } else { window.Tawk_API.hideWidget(); }
+            };
+            window.Tawk_API.onChatMaximized = function () { launcher.hidden = true; };
+            window.Tawk_API.onChatMinimized = function () {
+                window.Tawk_API.hideWidget();
+                launcher.hidden = false;
+            };
+            // A reply arrived while the chat was hidden: show it.
+            window.Tawk_API.onUnreadCountChanged = function (count) {
+                if (count > 0 && tawkState === "ready") showChat();
+            };
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = TAWK_SRC;
+            s.charset = "UTF-8";
+            s.setAttribute("crossorigin", "*");
+            s.onerror = function () {
+                tawkState = "idle";
+                launcher.hidden = false;
+                open();
+                bubble("<p>Sorry, live chat couldn't load (it may be blocked by your browser). You can WhatsApp us on <a href=\"https://wa.me/447471365924\" target=\"_blank\" rel=\"noopener\">07471 365924</a> or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>", "bot");
+            };
+            document.head.appendChild(s);
+        }
+
+        function startLiveChat() {
+            if (!panel.hidden) close();
+            if (tawkState === "ready") { showChat(); return; }
+            openWhenReady = true;
+            launcher.hidden = true;
+            loadTawk();
+        }
+
+        panel.addEventListener("click", function (e) {
+            if (e.target.closest(".js-livechat")) startLiveChat();
+        });
+
+        // Visitor already chatting from an earlier page? Reconnect in the background.
+        if (/(?:^|;\s*)(twk_|TawkConnectionTime)/.test(document.cookie)) loadTawk();
+
         form.addEventListener("submit", function (e) {
             e.preventDefault();
             const text = input.value.trim();
@@ -378,8 +452,8 @@ document.addEventListener("DOMContentLoaded", function () {
             if (t) {
                 answer(t);
             } else {
-                bubble("<p>Sorry, I don't have an answer for that one yet. A real person can help: email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a> and we'll get back to you as soon as we can.</p>", "bot");
-                chips(["help", "prices"]);
+                bubble("<p>Sorry, I don't have an answer for that one yet. A real person can help: start a live chat, or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a> and we'll get back to you as soon as we can.</p>", "bot");
+                chips(["person", "help", "prices"]);
             }
         });
     });

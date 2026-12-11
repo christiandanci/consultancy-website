@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
             id: "business", label: "Help for businesses",
             words: ["business", "company", "small business", "office", "new office", "moving office", "expand", "new staff", "new starter", "network setup", "microsoft 365", "google workspace", "consult", "advice", "automate", "automation", "save time", "spreadsheet", "cloud", "aws", "power bi"],
             answer: "<p>For businesses we offer:</p><ul>" +
-                "<li><strong>IT consulting:</strong> honest, plain-English advice on your tech and costs</li>" +
+                "<li><strong>IT consulting:</strong> honest advice on your tech and costs</li>" +
                 "<li><strong>Automation:</strong> save hours on repetitive tasks</li>" +
                 "<li><strong>New office setup:</strong> internet, Wi-Fi, devices, email and shared files</li>" +
                 "<li><strong>On-site technician</strong> work and <strong>equipment setup &amp; removal</strong></li>" +

@@ -181,8 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         {
             id: "book", label: "How do I book?",
-            words: ["book", "appointment", "contact", "email", "get in touch", "reach you", "phone number", "call you", "whatsapp"],
-            answer: "<p>Chat to us live (press <strong>Talk to an agent</strong> at the top of this helper), WhatsApp us on <a href=\"https://wa.me/44" + "7471" + "365924\" target=\"_blank\" rel=\"noopener\">07471 365924</a>, call <a href=\"tel:+44" + "7424" + "804241\">07424 804241</a> (Monday to Saturday, 9am to 6pm), or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>" +
+            words: ["book", "appointment", "contact", "email", "get in touch", "reach you", "phone number", "call you", "whatsapp", "sunday", "weekend", "opening hours"],
+            answer: "<p>Chat to us live (press <strong>Talk to an agent</strong> at the top of this helper) or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>. We can work any day of the week, including Sundays, at a time that suits you.</p>" +
                 "<p>Tell us what the problem is, which device it's on, roughly where you are, and a few times that suit you. We'll reply to agree a time and price.</p>" +
                 "<p><a href=\"contact.html\">Go to the contact page</a></p>",
             next: ["prices"]
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 tawkState = "idle";
                 launcher.hidden = false;
                 open();
-                bubble("<p>Sorry, live chat couldn't load (it may be blocked by your browser). You can WhatsApp us on <a href=\"https://wa.me/447471365924\" target=\"_blank\" rel=\"noopener\">07471 365924</a> or email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>", "bot");
+                bubble("<p>Sorry, live chat couldn't load (it may be blocked by your browser). You can email <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.</p>", "bot");
             };
             document.head.appendChild(s);
         }

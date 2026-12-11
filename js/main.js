@@ -402,7 +402,14 @@ document.addEventListener("DOMContentLoaded", function () {
             window.Tawk_LoadStart = new Date();
             window.Tawk_API.onLoad = function () {
                 tawkState = "ready";
-                if (openWhenReady) { showChat(); } else { window.Tawk_API.hideWidget(); }
+                // Ask Ascend always comes first. tawk.to can reopen a chat left open on the last page,
+                // so tuck it away unless the visitor just pressed "Talk to an agent".
+                if (openWhenReady) { showChat(); }
+                else {
+                    if (typeof window.Tawk_API.minimize === "function") window.Tawk_API.minimize();
+                    window.Tawk_API.hideWidget();
+                    launcher.hidden = false;
+                }
             };
             window.Tawk_API.onChatMaximized = function () { launcher.hidden = true; };
             window.Tawk_API.onChatMinimized = function () {

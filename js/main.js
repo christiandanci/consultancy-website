@@ -81,14 +81,10 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             id: "prices", label: "Prices",
             words: ["price", "cost", "how much", "charge", "fee", "pay", "cheap", "expensive", "rate", "hour"],
-            answer: "<p>Here are our prices:</p><ul>" +
-                "<li><strong>Quick Fix:</strong> &pound;10 for up to 15 minutes (remote)</li>" +
-                "<li><strong>Home help:</strong> &pound;35/hour remote, or &pound;45/hour for a home visit</li>" +
-                "<li><strong>Business support:</strong> &pound;50/hour remote, or &pound;60/hour on site</li>" +
-                "<li><strong>Websites, cloud &amp; security:</strong> from &pound;50/hour, with a fixed quote</li>" +
-                "<li><strong>Book a block:</strong> day &pound;375, week &pound;1,700, month &pound;6,500</li></ul>" +
-                "<p>Prices are fixed and the same for everyone, and we always agree the price with you before we start. <a href=\"index.html#pricing\">See all prices</a></p>",
-            next: ["packages", "quickfix", "travel"]
+            answer: "<p>Every job gets a clear price before any work starts, so you know the cost upfront.</p><ul>" +
+                "<li><strong>Home and everyday jobs:</strong> post it on the <a href=\"https://fix.ascenddigitalhelp.co.uk\">Ascend Fix app</a> for an estimate. Your payment is only taken once it's sorted.</li>" +
+                "<li><strong>Business work and longer bookings:</strong> tell us what you need and we'll send a quote to accept, decline or discuss.</li></ul>",
+            next: ["packages", "book"]
         },
         {
             id: "help", label: "What can you help with?",
@@ -109,27 +105,22 @@ document.addEventListener("DOMContentLoaded", function () {
         {
             id: "packages", label: "Day, week & month packages",
             words: ["package", "day rate", "half day", "full day", "a week", "per week", "a month", "per month", "a year", "yearly", "long term", "long-term", "contract", "hire you", "hire someone", "book a day", "book a week", "retainer"],
-            answer: "<p>Need us for longer? Book a block of time, on site or remote:</p><ul>" +
-                "<li><strong>Half day:</strong> &pound;200 (up to 4 hours)</li>" +
-                "<li><strong>Day:</strong> &pound;375 (up to 7.5 hours)</li>" +
-                "<li><strong>Week:</strong> &pound;1,700 (5 days, save &pound;175)</li>" +
-                "<li><strong>Month:</strong> &pound;6,500 (20 days, save &pound;1,000)</li>" +
-                "<li><strong>Year or long-term:</strong> custom quote, agreed in writing</li></ul>" +
-                "<p>Every job gets a clear quote before we start. <a href=\"index.html#pricing\">See all prices</a></p>",
-            next: ["discount", "book"]
+            answer: "<p>Need someone for a day, a week, a month or longer? We can book vetted IT people for a set block of time, on site or remote. Job too big for one person? Book several technicians or engineers at once.</p>" +
+                "<p>Tell us the roles, how many people, the dates and where, and we'll send you a written quote. <a href=\"contact.html\">Ask for a quote</a></p>",
+            next: ["book"]
         },
         {
             id: "discount", label: "Do you offer discounts?",
             words: ["discount", "negotiate", "haggle", "bulk", "cheaper", "best price", "deal", "price match", "money off", "lower price", "reduce"],
-            answer: "<p>Our prices are fixed and the same for everyone, so you always know you're getting a fair price.</p>" +
-                "<p>If you need a lot of help, our <strong>week and month packages</strong> already include our best discounts, and long-term contracts get a reduced rate agreed in writing.</p>",
+            answer: "<p>We don't haggle, so everyone gets a fair price from the start.</p>" +
+                "<p>Longer bookings and long-term contracts get a reduced rate, agreed in writing.</p>",
             next: ["packages", "prices"]
         },
         {
             id: "quickfix", label: "Just a quick question",
             words: ["quick fix", "quick question", "quick help", "few minutes", "only need", "5 minutes", "small problem"],
-            answer: "<p>Our <strong>Quick Fix</strong> is perfect for that: <strong>&pound;10 for up to 15 minutes</strong> of remote help by phone, video or screen share.</p>" +
-                "<p>If it turns out to be a bigger job, we'll tell you first and agree the price before carrying on.</p>",
+            answer: "<p>Post it on the <a href=\"https://fix.ascenddigitalhelp.co.uk\">Ascend Fix app</a> as a remote job and you'll see the price before anything starts.</p>" +
+                "<p>Or start a live chat and we'll point you in the right direction.</p>",
             next: ["remote", "book"]
         },
         {
@@ -141,13 +132,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 "<li><strong>New office setup:</strong> internet, Wi-Fi, devices, email and shared files</li>" +
                 "<li><strong>On-site technician</strong> work and <strong>equipment setup &amp; removal</strong></li>" +
                 "<li><strong>Cloud, network, security</strong> and <strong>websites</strong></li></ul>" +
-                "<p>Business support is &pound;50/hour remote or &pound;60/hour on site. <a href=\"services.html#business\">See business services</a></p>",
+                "<p>Every business job gets a written quote first. <a href=\"services.html#business\">See business services</a></p>",
             next: ["packages", "itcompany", "book"]
         },
         {
             id: "itcompany", label: "For IT companies",
             words: ["it company", "it companies", "msp", "managed service", "subcontract", "trade rate", "trade price", "smart hands", "field engineer", "technician", "engineer", "hands on", "on-site", "local engineer"],
-            answer: "<p>Need a reliable engineer in <strong>Doncaster, South Yorkshire or anywhere in the UK</strong>? We can be your hands on site.</p><ul>" +
+            answer: "<p>Need a reliable engineer <strong>anywhere in the UK</strong>? We can be your hands on site.</p><ul>" +
                 "<li>Installing and swapping hardware, mounting screens and tidying cables</li>" +
                 "<li>Patching network cables and connecting switches, routers and access points</li>" +
                 "<li>Following your instructions over the phone, with photos and notes when done</li></ul>" +
@@ -167,15 +158,14 @@ document.addEventListener("DOMContentLoaded", function () {
             id: "websites", label: "Do you build websites?",
             words: ["website", "web site", "web design", "webpage", "online presence", "domain"],
             answer: "<p>Yes. We build clean, fast and secure websites for small businesses, sole traders and local services, designed to work well on phones too.</p>" +
-                "<p>Websites are priced per project, from &pound;50/hour, with a <strong>fixed quote agreed before any work starts</strong>. We can also help with your domain and email.</p>",
+                "<p>Websites are priced per project, with a <strong>fixed quote agreed before any work starts</strong>. We can also help with your domain and email.</p>",
             next: ["book"]
         },
         {
             id: "travel", label: "Do you visit homes?",
             words: ["visit", "come to", "travel", "area", "doncaster", "near", "local", "miles", "where are you", "on site", "england", "uk", "scotland", "wales", "northern ireland", "glasgow", "edinburgh", "cardiff", "belfast", "london", "manchester", "leeds", "sheffield", "nationwide", "cover", "far"],
-            answer: "<p>Yes. We're based in <strong>Doncaster</strong> and visit homes and businesses locally.</p>" +
-                "<p>We also support businesses on site across Yorkshire and the North, and clients anywhere in the UK remotely. Get in touch to discuss your job.</p>" +
-                "<p>Lots of problems can also be fixed <strong>remotely</strong> by phone, video call or secure screen sharing, wherever you are in the UK.</p>",
+            answer: "<p>Yes. We provide vetted technicians and engineers on site for homes and businesses across the UK.</p>" +
+                "<p>Lots of problems can also be fixed <strong>remotely</strong> by phone, video call or secure screen sharing, wherever you are.</p>",
             next: ["remote", "book"]
         },
         {

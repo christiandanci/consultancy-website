@@ -80,8 +80,8 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         {
             id: "prices", label: "Prices",
-            words: ["price", "cost", "how much", "charge", "fee", "pay", "cheap", "expensive", "rate", "hour"],
-            answer: "<p>Every job gets a clear price before any work starts, so you know the cost upfront.</p><ul>" +
+            words: ["price", "cost", "how much", "charge", "fee", "pay", "cheap", "expensive", "rate", "hour", "subscription", "monthly fee", "plan"],
+            answer: "<p><strong>No subscriptions or monthly fees: you pay per job.</strong> Every job gets a clear price before any work starts, so you know the cost upfront.</p><ul>" +
                 "<li><strong>Home and everyday jobs:</strong> post it on the <a href=\"https://fix.ascenddigitalhelp.co.uk\">Ascend Fix app</a> for an estimate. Your payment is only taken once it's sorted.</li>" +
                 "<li><strong>Business work and longer bookings:</strong> tell us what you need and we'll send a quote to accept, decline or discuss.</li></ul>",
             next: ["packages", "book"]
